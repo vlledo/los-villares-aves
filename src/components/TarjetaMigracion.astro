@@ -146,6 +146,13 @@ const escalas = m.escalas ?? [];
 			)
 		}
 		{m.nota && <p class="mt-2">{m.nota}</p>}
+		<p class="mt-2 text-xs text-tierra-500">
+			{
+				m.fuente
+					? `Fuente: ${m.fuente}.`
+					: 'Sin fuente verificada: la zona de invernada y los kilómetros son estimaciones orientativas.'
+			}
+		</p>
 	</div>
 
 	<div class="flex flex-wrap items-end gap-x-4 gap-y-2 px-4 pb-4 pt-4 text-sm">
