@@ -11,6 +11,7 @@ import {
 	textoRango,
 	validarGrupo,
 	validarKm,
+	validarVillares,
 	type Migracion,
 	type MesClave,
 	type Punto,
@@ -162,4 +163,29 @@ test('etiquetaCorta quita el paréntesis final', () => {
 
 test('etiquetaCorta deja intacto un nombre sin coma ni paréntesis', () => {
 	assert.equal(etiquetaCorta('Sahel occidental'), 'Sahel occidental');
+});
+
+test('validarVillares acepta un estival cuya zona_cria es Los Villares', () => {
+	assert.equal(validarVillares(migracion({}), villares), null);
+});
+
+test('validarVillares rechaza un estival con coordenadas tecleadas mal', () => {
+	const m = migracion({ zona_cria: { ...villares, lat: 37.87 } });
+	assert.match(validarVillares(m, villares) ?? '', /zona_cria/);
+});
+
+test('validarVillares comprueba zona_invernada en los invernantes', () => {
+	const ok = migracion({ grupo: 'invernante', zona_cria: escandinavia, zona_invernada: villares });
+	assert.equal(validarVillares(ok, villares), null);
+	const mal = migracion({
+		grupo: 'invernante',
+		zona_cria: escandinavia,
+		zona_invernada: { ...villares, lng: -3.38 },
+	});
+	assert.match(validarVillares(mal, villares) ?? '', /zona_invernada/);
+});
+
+test('validarVillares no exige nada a los de paso', () => {
+	const m = migracion({ grupo: 'paso', zona_cria: escandinavia, zona_invernada: sahel });
+	assert.equal(validarVillares(m, villares), null);
 });

@@ -61,6 +61,20 @@ export function validarGrupo(
 		: `grupo "${grupo}" sin ningún mes "${grupo}" en la estacionalidad`;
 }
 
+/**
+ * `null` si, en estivales e invernantes, el extremo que es Los Villares
+ * (`zona_cria` o `zona_invernada`) coincide exactamente con sus coordenadas;
+ * si no, el motivo. Los de paso no llevan Los Villares como extremo.
+ */
+export function validarVillares(m: Migracion, villares: Punto): string | null {
+	if (m.grupo === 'paso') return null;
+	const clave = m.grupo === 'estival' ? 'zona_cria' : 'zona_invernada';
+	const p = m[clave];
+	return p.lat === villares.lat && p.lng === villares.lng
+		? null
+		: `${clave} debe ser Los Villares (${villares.lat}, ${villares.lng}) y es (${p.lat}, ${p.lng})`;
+}
+
 /** `[zona_cria, ...escalas, zona_invernada]`; en los de paso, con Los Villares en medio. */
 export function puntosRuta(m: Migracion, villares: Punto): Punto[] {
 	const ruta: Punto[] = [m.zona_cria, ...(m.escalas ?? []), m.zona_invernada];

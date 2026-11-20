@@ -1,6 +1,6 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { LOCATION } from '../consts';
-import { type Migracion, type Punto, puntosRuta, validarGrupo, validarKm } from './migraciones-logica';
+import { type Migracion, type Punto, puntosRuta, validarGrupo, validarKm, validarVillares } from './migraciones-logica';
 import { dentroDelMarco } from './migraciones-mapa';
 
 export interface Migrante {
@@ -14,7 +14,8 @@ const VILLARES: Punto = { nombre: LOCATION.nombre, lat: LOCATION.lat, lng: LOCAT
 /**
  * Devuelve las aves con `migracion` ordenadas por nombre común, con su ruta
  * resuelta. Rompe el build, con el path del .mdx, si el grupo no tiene
- * respaldo en la estacionalidad de la ficha o si algún punto de la ruta cae
+ * respaldo en la estacionalidad de la ficha, si el extremo que debe ser Los Villares
+ * no coincide con `LOCATION` o si algún punto de la ruta cae
  * fuera del marco del mapa.
  */
 export async function obtenerMigrantes(): Promise<Migrante[]> {
@@ -28,6 +29,9 @@ export async function obtenerMigrantes(): Promise<Migrante[]> {
 
 			const motivo = validarGrupo(migracion.grupo, ave.data.estacionalidad);
 			if (motivo) throw new Error(`aves/${ave.id}.mdx: ${motivo}`);
+
+			const motivoVillares = validarVillares(migracion, VILLARES);
+			if (motivoVillares) throw new Error(`aves/${ave.id}.mdx: ${motivoVillares}`);
 
 			const ruta = puntosRuta(migracion, VILLARES);
 
