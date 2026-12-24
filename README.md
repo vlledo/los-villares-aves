@@ -12,7 +12,7 @@ Producción: <https://avesdelosvillares.es>
 - [Tailwind CSS 4](https://tailwindcss.com/) (con `@theme` y paleta propia
   *tierra* / *olivo*)
 - Imágenes optimizadas con `sharp` (WebP responsive)
-- Despliegue estático en [Netlify](https://www.netlify.com/)
+- Despliegue estático en [GitHub Pages](https://pages.github.com/)
 
 ## Estructura
 
