@@ -8,7 +8,7 @@ Catálogo personal de las aves observables en **Los Villares (Jaén)**. Sitio es
 
 ## Stack
 
-Astro 6 + MDX, Tailwind 4 (vía `@tailwindcss/vite`, sin `tailwind.config`), `sharp` para imágenes, despliegue estático en GitHub Pages (workflow `.github/workflows/deploy.yml`, se publica en cada push a `main`; dominio propio vía `public/CNAME`). GitHub Pages no permite cabeceras HTTP propias: la caché la fija GitHub (`max-age=600`) y la única cabecera de seguridad que se conserva es `Referrer-Policy`, como `<meta>` en `BaseHead.astro`. Node ≥ 22.12 (los scripts `.ts` se ejecutan directamente con `node`, sin transpilador). Cloudflare Web Analytics (sin cookies) en producción.
+Astro 6 + MDX, Tailwind 4 (vía `@tailwindcss/vite`, sin `tailwind.config`), `sharp` para imágenes, despliegue estático en GitHub Pages (workflow `.github/workflows/deploy.yml`, se publica en cada push a `main`; dominio propio vía `public/CNAME`). GitHub Pages no permite cabeceras HTTP propias: la caché la fija GitHub (`max-age=600`) y la única cabecera de seguridad que se conserva es `Referrer-Policy`, como `<meta>` en `BaseHead.astro`. Node 26, fijado en `.nvmrc` (el workflow lee la versión de ahí; el mínimo de `engines` es 22.12). Los scripts `.ts` se ejecutan directamente con `node`, sin transpilador. Cloudflare Web Analytics (sin cookies) en producción.
 
 ## Comandos
 
